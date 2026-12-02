@@ -18,7 +18,7 @@ SECRET_KEY = "django-insecure-xasmwos)fyw9_1!mfpr(6_=_6b+jx%dqshlz1=fkj)^&6qsn75
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["tjohnson.pythonanywhere.com", "localhost", "127.0.0.1"]
 
 INSTALLED_APPS = [
     # Built-in Django applications
