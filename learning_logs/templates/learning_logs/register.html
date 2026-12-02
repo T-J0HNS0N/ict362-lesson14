@@ -1,0 +1,11 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+  <h2>Register an Account</h2>
+
+  <form action="{% url 'learning_logs:register' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Register</button>
+  </form>
+{% endblock content %}
