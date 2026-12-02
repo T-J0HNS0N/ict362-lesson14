@@ -1,0 +1,15 @@
+"""
+This was created by Torey Johnson
+Purpose: Project-level URL routing configuration for ICT 362 Lesson 14.
+Delegates application routes to learning_logs.urls while keeping the Django admin route active.
+"""
+
+from django.contrib import admin
+from django.urls import path, include
+
+# Routes top-level requests to the admin site or to the learning_logs app URLconf
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    # Includes all URL patterns defined in learning_logs/urls.py (index, topics, new_topic, new_entry)
+    path('', include('learning_logs.urls')),
+]

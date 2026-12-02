@@ -1,0 +1,20 @@
+{% extends "learning_logs/base.html" %}
+
+<!-- Renders inside base.html when views.new_entry renders 'learning_logs/new_entry.html' -->
+{% block content %}
+  <!-- Links back to the parent topic page using 'topic' passed from views.new_entry -->
+  <p>
+    <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a>
+  </p>
+
+  <!-- Heading prompting the user to add a new entry for the selected topic -->
+  <p>Add a new entry:</p>
+  <!-- Submits EntryForm via POST to views.new_entry with CSRF protection -->
+  <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+    {% csrf_token %}
+    <!-- Renders the EntryForm textarea field (text) defined in learning_logs/forms.py -->
+    {{ form.as_p }}
+    <button name="submit">Add entry</button>
+  </form>
+
+{% endblock content %}
