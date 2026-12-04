@@ -1,18 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Log</title>
 </head>
 <body>
-  <!-- Connects to app_name = 'learning_logs' and route names in learning_logs/urls.py -> learning_logs/views.py -->
   <nav>
-    <a href="{% url 'learning_logs:index' %}">Torey Johnson's Learning Log</a> -
-    <a href="{% url 'learning_logs:topics' %}">Topics</a>
+    <a href="{% url 'learning_logs:index' %}">Learning Log</a> -
+    <a href="{% url 'learning_logs:topics' %}">Topics</a> -
+    {% if user.is_authenticated %}
+      <span>Hello, {{ user.username }}.</span>
+    {% else %}
+      <a href="{% url 'login' %}">Log In</a>
+    {% endif %}
   </nav>
 
-  <!-- Child templates (index.html, topics.html, topic.html) extend base.html and insert content here -->
-  <!--Works like cross refrences member accounts at work-->
-  {% block content %}{% endblock content %}
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
 </body>
 </html>

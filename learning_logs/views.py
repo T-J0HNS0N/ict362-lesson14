@@ -13,11 +13,13 @@ from .forms import TopicForm, EntryForm
 
 def index(request):
     """Show the home page for Learning Log."""
+    # Renders the main landing page template
     return render(request, "learning_logs/index.html")
 
 
 def topics(request):
     """Show all topics."""
+    # Queries topics ordered chronologically by date_added
     topics = Topic.objects.order_by("date_added")
     context = {"topics": topics}
     return render(request, "learning_logs/topics.html", context)
@@ -25,6 +27,7 @@ def topics(request):
 
 def topic(request, topic_id):
     """Show a single topic and all its entries."""
+    # Retrieves the requested topic and its related entries in reverse chronological order
     topic = Topic.objects.get(id=topic_id)
     entries = topic.entry_set.order_by("-date_added")
     context = {
@@ -39,8 +42,10 @@ def topic(request, topic_id):
 def new_topic(request):
     """Add a new topic."""
     if request.method != "POST":
+        # No POST data submitted; render a blank TopicForm
         form = TopicForm()
     else:
+        # Process submitted POST data and redirect to the topics list when valid
         form = TopicForm(data=request.POST)
         if form.is_valid():
             form.save()
@@ -55,8 +60,10 @@ def new_entry(request, topic_id):
     topic = Topic.objects.get(id=topic_id)
 
     if request.method != "POST":
+        # Display a blank EntryForm for GET requests
         form = EntryForm()
     else:
+        # Attach the saved Entry to the target topic before committing to the database
         form = EntryForm(data=request.POST)
         if form.is_valid():
             new_entry = form.save(commit=False)
@@ -71,8 +78,10 @@ def new_entry(request, topic_id):
 def register(request):
     """Register a new user."""
     if request.method != "POST":
+        # Display a blank UserCreationForm for GET requests
         form = UserCreationForm()
     else:
+        # Validate and save the new user account, sign them in, and redirect home
         form = UserCreationForm(data=request.POST)
         if form.is_valid():
             new_user = form.save()

@@ -1,15 +1,24 @@
-"""
-This was created by Torey Johnson
-Purpose: Project-level URL routing configuration for ICT 362 Lesson 14.
-Delegates application routes to learning_logs.urls while keeping the Django admin route active.
-"""
+{% extends 'learning_logs/base.html' %}
 
-from django.contrib import admin
-from django.urls import path, include
+<!-- Renders inside the content block in base.html when views.topic renders 'learning_logs/topic.html' -->
+{% block content %}
+  <!-- Displays the selected topic's subject fields passed from views.topic -->
+  <h2>Subject 1: {{ topic.subject1 }} | Subject 2: {{ topic.subject2 }}</h2>
 
-# Routes top-level requests to the admin site or to the learning_logs app URLconf
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    # Includes all URL patterns defined in learning_logs/urls.py (index, topics, new_topic, new_entry)
-    path('', include('learning_logs.urls')),
-]
+  <!-- Link to add a new entry for this topic -->
+  <p>
+    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+  </p>
+
+  <!-- Lists entries linked to this topic -->
+  <ul>
+    {% for entry in entries %}
+      <li>
+        <p>{{ entry.date_added|date:'M d, Y H:i' }}</p>
+        <p>{{ entry.text|linebreaks }}</p>
+      </li>
+    {% empty %}
+      <li>There are no entries for this topic yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock content %}

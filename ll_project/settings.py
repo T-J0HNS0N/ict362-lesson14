@@ -28,9 +28,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Registers learning_logs so Django associates Topic and Entry models with this app
+    # Local applications
     "learning_logs",
+    "accounts",
 ]
+
+LOGIN_REDIRECT_URL = "learning_logs:topics"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
